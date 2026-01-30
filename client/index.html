@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollabCanvas | Real-Time Drawing</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Toolbar -->
+        <header class="toolbar glass">
+            <div class="logo">
+                <span class="logo-icon">🎨</span>
+                <h1>CollabCanvas</h1>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="tools-group">
+                <div class="tool-item">
+                    <label for="colorPicker">Color</label>
+                    <input type="color" id="colorPicker" value="#4ECDC4">
+                </div>
+                <div class="tool-item">
+                    <label for="brushSize">Size</label>
+                    <input type="range" id="brushSize" min="1" max="50" value="5">
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="actions-group">
+                <button id="undoBtn" class="btn" title="Undo (Ctrl+Z)">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+                </button>
+                <button id="redoBtn" class="btn" title="Redo (Ctrl+Y)">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg>
+                </button>
+                <button id="clearBtn" class="btn danger" title="Clear Canvas">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19Z"/></svg>
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="users-status">
+                <div id="userList" class="user-bubbles">
+                    <!-- User bubbles will be injected here -->
+                </div>
+                <span id="userCount">1 Connected</span>
+            </div>
+        </header>
+
+        <!-- Canvas Container -->
+        <main class="canvas-container">
+            <canvas id="drawingCanvas"></canvas>
+            <div id="remoteCursors"></div>
+        </main>
+
+        <!-- Tooltip / Notification -->
+        <div id="statusToast" class="toast hidden"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="canvas.js"></script>
+    <script src="websocket.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
